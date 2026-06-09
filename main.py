@@ -1,13 +1,3 @@
-"""
-Security Log Analyzer
-
-Chương trình phân tích nhật ký bảo mật cơ bản:
-1. Nhập và làm sạch dữ liệu log thô.
-2. Lọc các log nguy hiểm chứa ERROR hoặc CRITICAL.
-3. Mã hóa địa chỉ IP trong log nguy hiểm.
-4. Thoát chương trình.
-"""
-
 raw_logs = []
 processed_logs = []
 
@@ -132,53 +122,53 @@ def main():
     while True:
         show_menu()
         choice = input("Chọn chức năng (1-4): ")
+        match choice:
+            case "1":
+                print("--- NẠP DỮ LIỆU LOG ---")
+                raw_text = input("Nhập chuỗi log thô cách nhau bởi dấu ;: ")
 
-        if choice == "1":
-            print("--- NẠP DỮ LIỆU LOG ---")
-            raw_text = input("Nhập chuỗi log thô cách nhau bởi dấu ;: ")
+                raw_logs = clean_raw_logs(raw_text)
 
-            raw_logs = clean_raw_logs(raw_text)
+                print(f"Đã làm sạch và lưu {len(raw_logs)} dòng log vào hệ thống.")
 
-            print(f"Đã làm sạch và lưu {len(raw_logs)} dòng log vào hệ thống.")
+            case "2":
+                print("--- LỌC CẢNH BÁO ---")
 
-        elif choice == "2":
-            print("--- LỌC CẢNH BÁO ---")
+                if len(raw_logs) == 0:
+                    print("Chưa có dữ liệu log, vui lòng thực hiện chức năng 1")
+                    continue
 
-            if len(raw_logs) == 0:
-                print("Chưa có dữ liệu log, vui lòng thực hiện chức năng 1")
-                continue
+                danger_logs = filter_danger_logs()
 
-            danger_logs = filter_danger_logs()
+                print(f"Tìm thấy {len(danger_logs)} cảnh báo nguy hiểm:")
 
-            print(f"Tìm thấy {len(danger_logs)} cảnh báo nguy hiểm:")
+                for log in danger_logs:
+                    print("-", log)
 
-            for log in danger_logs:
-                print("-", log)
+            case "3":
+                print("--- MÃ HÓA IP ---")
 
-        elif choice == "3":
-            print("--- MÃ HÓA IP ---")
+                if len(raw_logs) == 0:
+                    print("Chưa có dữ liệu log, vui lòng thực hiện chức năng 1")
+                    continue
 
-            if len(raw_logs) == 0:
-                print("Chưa có dữ liệu log, vui lòng thực hiện chức năng 1")
-                continue
+                if len(processed_logs) == 0:
+                    print("Chưa có log nguy hiểm, vui lòng thực hiện chức năng 2")
+                    continue
 
-            if len(processed_logs) == 0:
-                print("Chưa có log nguy hiểm, vui lòng thực hiện chức năng 2")
-                continue
+                safe_logs = mask_ip_in_logs(processed_logs)
 
-            safe_logs = mask_ip_in_logs(processed_logs)
+                print("Báo cáo log an toàn:")
 
-            print("Báo cáo log an toàn:")
+                for index, log in enumerate(safe_logs, start=1):
+                    print(f"{index}. {log}")
 
-            for index, log in enumerate(safe_logs, start=1):
-                print(f"{index}. {log}")
+            case "4":
+                print("Đóng hệ thống Security Log Analyzer.")
+                break
 
-        elif choice == "4":
-            print("Đóng hệ thống Security Log Analyzer.")
-            break
-
-        else:
-            print("Lựa chọn không hợp lệ, vui lòng nhập từ 1 đến 4.")
+            case _:
+                print("Lựa chọn không hợp lệ, vui lòng nhập từ 1 đến 4.")
 
 
 main()
